@@ -219,6 +219,9 @@
   footer .wrap { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
   footer .privacy { font-size: 13.5px; color: var(--muted); max-width: 46em; }
   footer .legal { margin-left: auto; font-size: 12.5px; color: var(--muted); }
+  footer .foot-links { flex-basis: 100%; order: -1; display: flex; flex-wrap: wrap; gap: 22px; margin-bottom: 6px; }
+  footer .foot-links a { font-size: 14px; font-weight: 700; color: var(--ink); text-decoration: none; border-bottom: 2px solid var(--brand); padding-bottom: 2px; }
+  footer .foot-links a:hover { color: var(--brand); }
 
   /* Smoke animation on the logo */
   .smoke circle { animation: puff 2.6s ease-in-out infinite alternate; }
@@ -422,6 +425,10 @@
 
 <footer>
   <div class="wrap">
+    <p class="foot-links">
+      <a href="/privacy">Privacy Policy</a>
+      <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Terms of Use (EULA)</a>
+    </p>
     <p class="privacy">Everything runs on your device. Videos never leave your phone, there are no accounts, and there is no network activity. It is the same privacy promise printed inside the app.</p>
     <p class="legal">© 2026 Nostradamus Solutions · ClipFactory for iOS</p>
   </div>
