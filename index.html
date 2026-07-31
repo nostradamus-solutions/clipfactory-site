@@ -225,34 +225,32 @@
 
   /* Smoke animation on the logo.
 
-     Each puff rises away from the chimney and fades out, then restarts.
-     Deliberately NOT `alternate`: that plays the animation forward and then
-     backward, which made the smoke drift up and then slide back down again
-     on a loop instead of flowing in one direction.
+     The five circles are drawn as a fixed trail leading away from the
+     chimney. Nothing here moves them, on purpose: a puff that translates has
+     to snap back to its own starting point to loop, and with five of them
+     staggered that reads as the smoke flying out and boomeranging back.
 
-     Because every puff ends at opacity 0, the loop reset is invisible. The
-     negative delays start each one part-way through its cycle, so the plume
-     is already flowing when the page loads rather than all puffs popping in
-     together. */
-  .smoke circle {
-    animation: puff 2.8s ease-out infinite;
-    transform-box: fill-box;
-    transform-origin: center;
-  }
-  .smoke circle:nth-child(1) { animation-delay: 0s; }
-  .smoke circle:nth-child(2) { animation-delay: -0.56s; }
-  .smoke circle:nth-child(3) { animation-delay: -1.12s; }
-  .smoke circle:nth-child(4) { animation-delay: -1.68s; }
-  .smoke circle:nth-child(5) { animation-delay: -2.24s; }
+     Instead the puffs stay put and a brightness wave travels along the trail,
+     chimney first and outward. The eye reads a travelling wave as flow, and
+     because no circle ever changes position, there is nothing that can appear
+     to come back.
+
+     The delays are negative so the wave is already mid-flight on load, and
+     each is 0.48s (one fifth of the cycle) further along than the last. */
+  .smoke circle { animation: puff 2.4s ease-in-out infinite; }
+  .smoke circle:nth-child(1) { animation-delay:  0s;    }
+  .smoke circle:nth-child(2) { animation-delay: -1.92s; }
+  .smoke circle:nth-child(3) { animation-delay: -1.44s; }
+  .smoke circle:nth-child(4) { animation-delay: -0.96s; }
+  .smoke circle:nth-child(5) { animation-delay: -0.48s; }
 
   @keyframes puff {
-    0%   { opacity: 0;    transform: translate(0, 0) scale(0.7); }
-    20%  { opacity: 0.95; }
-    100% { opacity: 0;    transform: translate(-3px, -8px) scale(1.15); }
+    0%, 100% { opacity: 0.3; }
+    50%      { opacity: 1; }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .smoke circle { animation: none; opacity: 1; transform: none; }
+    .smoke circle { animation: none; opacity: 1; }
   }
 
   /* ---------- Responsive ---------- */
