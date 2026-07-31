@@ -223,14 +223,37 @@
   footer .foot-links a { font-size: 14px; font-weight: 700; color: var(--ink); text-decoration: none; border-bottom: 2px solid var(--brand); padding-bottom: 2px; }
   footer .foot-links a:hover { color: var(--brand); }
 
-  /* Smoke animation on the logo */
-  .smoke circle { animation: puff 2.6s ease-in-out infinite alternate; }
-  .smoke circle:nth-child(2) { animation-delay: 0.4s; }
-  .smoke circle:nth-child(3) { animation-delay: 0.8s; }
-  .smoke circle:nth-child(4) { animation-delay: 1.2s; }
-  .smoke circle:nth-child(5) { animation-delay: 1.6s; }
-  @keyframes puff { from { opacity: 0.95; } to { opacity: 0.35; transform: translateY(-2px); } }
-  @media (prefers-reduced-motion: reduce) { .smoke circle { animation: none; } }
+  /* Smoke animation on the logo.
+
+     Each puff rises away from the chimney and fades out, then restarts.
+     Deliberately NOT `alternate`: that plays the animation forward and then
+     backward, which made the smoke drift up and then slide back down again
+     on a loop instead of flowing in one direction.
+
+     Because every puff ends at opacity 0, the loop reset is invisible. The
+     negative delays start each one part-way through its cycle, so the plume
+     is already flowing when the page loads rather than all puffs popping in
+     together. */
+  .smoke circle {
+    animation: puff 2.8s ease-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .smoke circle:nth-child(1) { animation-delay: 0s; }
+  .smoke circle:nth-child(2) { animation-delay: -0.56s; }
+  .smoke circle:nth-child(3) { animation-delay: -1.12s; }
+  .smoke circle:nth-child(4) { animation-delay: -1.68s; }
+  .smoke circle:nth-child(5) { animation-delay: -2.24s; }
+
+  @keyframes puff {
+    0%   { opacity: 0;    transform: translate(0, 0) scale(0.7); }
+    20%  { opacity: 0.95; }
+    100% { opacity: 0;    transform: translate(-3px, -8px) scale(1.15); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .smoke circle { animation: none; opacity: 1; transform: none; }
+  }
 
   /* ---------- Responsive ---------- */
   @media (max-width: 860px) {
