@@ -265,8 +265,8 @@
         <span class="tag">Slice &amp; Ship</span>
       </div>
     </div>
-    <!-- APP STORE LINK: replace href with the App Store URL at launch -->
-    <a class="btn btn-brand cta" href="#pricing">Get the app</a>
+    <!-- APP STORE LINK: activated by APP_STORE_ID at the bottom of this file -->
+    <a class="btn btn-brand cta" data-appstore href="#pricing">Get the app</a>
   </div>
 </header>
 
@@ -277,8 +277,8 @@
       <h1 class="display">One long video in.<br>A <span class="yellow">production run</span> of shorts out.</h1>
       <p class="sub">ClipFactory cuts your podcast, stream, or vlog into vertical 9:16 clips, sliced at natural pauses in the conversation, captioned on-device, and stamped with a scroll-stopping hook. Ready for TikTok, Reels, and Shorts.</p>
       <div class="actions">
-        <!-- APP STORE LINK: replace href with the App Store URL at launch -->
-        <a class="btn btn-brand" href="#pricing">Coming soon to the App&nbsp;Store</a>
+        <!-- APP STORE LINK: activated by APP_STORE_ID at the bottom of this file -->
+        <a class="btn btn-brand" data-appstore data-live-label="Download on the App&nbsp;Store" href="#pricing">Coming soon to the App&nbsp;Store</a>
         <a class="btn btn-ghost" href="#how">See how it works</a>
       </div>
       <p class="fineprint"><strong>Try it free:</strong> clip up to 5 minutes of video. Then go Pro for unlimited clipping.</p>
@@ -433,6 +433,36 @@
     <p class="legal">© 2026 Nostradamus Solutions · ClipFactory for iOS</p>
   </div>
 </footer>
+
+<script>
+  /* ------------------------------------------------------------------
+     APP STORE LINK — the only line to change at launch.
+
+     Put the app's numeric Apple ID between the quotes. Find it in
+     App Store Connect > your app > App Information > "Apple ID"
+     (a ~10-digit number). Example: "6740123456"
+
+     Leave it empty and the buttons stay in "Coming soon" mode.
+     Fill it in and both buttons become real App Store links.
+
+     One URL covers every device: on an iPhone or iPad it opens the
+     App Store app directly, and on desktop it opens the web listing.
+     ------------------------------------------------------------------ */
+  var APP_STORE_ID = "";
+
+  (function () {
+    if (!APP_STORE_ID) return;
+
+    var url = "https://apps.apple.com/app/id" + APP_STORE_ID;
+    var buttons = document.querySelectorAll("[data-appstore]");
+
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].href = url;
+      var liveLabel = buttons[i].getAttribute("data-live-label");
+      if (liveLabel) buttons[i].innerHTML = liveLabel;
+    }
+  })();
+</script>
 
 </body>
 </html>
