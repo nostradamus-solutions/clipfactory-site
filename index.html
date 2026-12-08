@@ -11,13 +11,12 @@
 <style>
   :root {
     --ground: #ffffff;
-    --panel: #faf8f1;
-    --line: #e7e0cf;
-    --ink: #201b12;
-    --muted: #6f6650;
-    --brand: #ffa100;
-    --brand-ink: #1a1400;
-    --stripe-dark: #241f16;
+    --panel: #f2f2f7;
+    --line: #e5e5ea;
+    --ink: #000000;
+    --muted: #8a8a8e;
+    --brand: #ffa000;
+    --brand-ink: #ffffff;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -31,19 +30,13 @@
   }
   .display {
     font-family: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, sans-serif;
-    font-weight: 800;
+    font-weight: 700;
     line-height: 1.08;
     text-wrap: balance;
   }
   .mono {
     font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
     font-variant-numeric: tabular-nums;
-  }
-
-  .hazard {
-    height: 10px;
-    background: repeating-linear-gradient(-45deg,
-      var(--brand) 0 14px, var(--stripe-dark) 14px 28px);
   }
 
   .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
@@ -57,7 +50,7 @@
   .wordmark svg { width: 40px; height: 40px; color: var(--brand); }
   .wordmark .name {
     font-family: ui-rounded, "SF Pro Rounded", -apple-system, sans-serif;
-    font-weight: 800; font-size: 22px; color: var(--brand);
+    font-weight: 700; font-size: 22px; color: var(--brand);
   }
   .wordmark .tag {
     font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
@@ -101,21 +94,21 @@
   .phone {
     width: 250px; aspect-ratio: 9 / 18.5; margin: 0 auto;
     border-radius: 38px; border: 3px solid var(--line);
-    background: #0e0c09; padding: 10px; position: relative;
-    box-shadow: 0 24px 50px rgba(32,27,18,0.18);
+    background: #000000; padding: 10px; position: relative;
+    box-shadow: 0 24px 50px rgba(0,0,0,0.18);
   }
   .screen {
     position: absolute; inset: 10px; border-radius: 28px; overflow: hidden;
     background:
-      radial-gradient(120% 90% at 20% 10%, #4a3208 0%, transparent 55%),
-      radial-gradient(130% 100% at 85% 85%, #2d2410 0%, transparent 60%),
-      linear-gradient(160deg, #26200f 0%, #171207 60%, #0d0a05 100%);
+      radial-gradient(120% 90% at 20% 10%, #3a3a3c 0%, transparent 55%),
+      radial-gradient(130% 100% at 85% 85%, #2c2c2e 0%, transparent 60%),
+      linear-gradient(160deg, #2c2c2e 0%, #1c1c1e 60%, #0b0b0c 100%);
     display: flex; flex-direction: column; justify-content: space-between;
     padding: 18px 12px;
   }
   .hook-pill {
-    align-self: center; background: #ffffff; color: #1a1400;
-    font-weight: 800; font-size: 13px; padding: 7px 14px; border-radius: 10px;
+    align-self: center; background: #ffffff; color: #000000;
+    font-weight: 800; font-size: 13px; padding: 7px 14px; border-radius: 999px;
     margin-top: 14px;
   }
   .subtitle-lines { align-self: center; text-align: center; margin-bottom: 20px; }
@@ -127,12 +120,12 @@
   .playhead {
     position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%);
     width: 46px; height: 46px; border-radius: 50%;
-    background: rgba(255, 161, 0, 0.92);
+    background: rgba(255, 160, 0, 0.95);
     display: grid; place-items: center;
   }
   .playhead::after {
     content: ""; width: 0; height: 0; margin-left: 4px;
-    border-left: 15px solid #1a1400;
+    border-left: 15px solid #ffffff;
     border-top: 9px solid transparent; border-bottom: 9px solid transparent;
   }
 
@@ -143,15 +136,15 @@
   .section-head p { margin-top: 12px; color: var(--muted); }
 
   /* Stats */
-  .stats { background: var(--panel); border-top: 1.5px solid var(--line); border-bottom: 1.5px solid var(--line); }
+  .stats { background: var(--panel); }
   .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
   .stat {
-    border: 1.5px solid var(--line); border-radius: 14px; padding: 22px 20px;
+    border-radius: 14px; padding: 22px 20px;
     background: var(--ground);
   }
   .stat .num {
     font-family: ui-rounded, "SF Pro Rounded", -apple-system, sans-serif;
-    font-weight: 800; font-size: 34px; color: var(--brand); line-height: 1.1;
+    font-weight: 700; font-size: 34px; color: var(--brand); line-height: 1.1;
   }
   .stat .what { margin-top: 8px; font-size: 14px; }
   .stat .src {
@@ -161,7 +154,7 @@
 
   /* Steps */
   .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .step { border: 1.5px solid var(--line); border-radius: 14px; padding: 24px; background: var(--panel); }
+  .step { border-radius: 14px; padding: 24px; background: var(--panel); }
   .step .n {
     display: inline-grid; place-items: center; width: 34px; height: 34px;
     border-radius: 8px; background: var(--brand); color: var(--brand-ink);
@@ -173,7 +166,7 @@
   /* Features: spec plates */
   .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
   .plate {
-    border: 1.5px solid var(--line); border-radius: 14px; padding: 22px;
+    border-radius: 14px; padding: 22px;
     background: var(--panel);
   }
   .plate .label {
@@ -187,20 +180,20 @@
   /* Pricing */
   .pricing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; max-width: 760px; }
   .price-card {
-    border: 1.5px solid var(--line); border-radius: 16px; padding: 30px;
-    background: var(--panel); display: flex; flex-direction: column; gap: 6px;
+    border-radius: 16px; padding: 30px;
+    background: var(--ground); display: flex; flex-direction: column; gap: 6px;
   }
-  .price-card.featured { border-color: var(--brand); position: relative; }
+  .price-card.featured { box-shadow: inset 0 0 0 2px var(--brand); position: relative; }
   .price-card.featured::before {
     content: "Most popular"; position: absolute; top: -12px; left: 24px;
     background: var(--brand); color: var(--brand-ink); font-size: 11px;
     font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
-    padding: 3px 10px; border-radius: 6px;
+    padding: 3px 10px; border-radius: 999px;
   }
   .price-card .plan { font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
   .price-card .price {
     font-family: ui-rounded, "SF Pro Rounded", -apple-system, sans-serif;
-    font-weight: 800; font-size: 42px; line-height: 1.1;
+    font-weight: 700; font-size: 42px; line-height: 1.1;
   }
   .price-card .price small { font-size: 15px; font-weight: 600; color: var(--muted); }
   .price-card ul { list-style: none; margin-top: 12px; display: grid; gap: 8px; }
@@ -215,7 +208,7 @@
   .no-sub strong { color: var(--ink); }
 
   /* Footer */
-  footer { border-top: 1.5px solid var(--line); padding: 36px 0 46px; }
+  footer { border-top: 1px solid var(--line); padding: 36px 0 46px; }
   footer .wrap { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
   footer .privacy { font-size: 13.5px; color: var(--muted); max-width: 46em; }
   footer .legal { margin-left: auto; font-size: 12.5px; color: var(--muted); }
@@ -251,8 +244,6 @@
 </style>
 </head>
 <body>
-
-<div class="hazard" aria-hidden="true"></div>
 
 <header>
   <div class="wrap">
@@ -352,7 +343,7 @@
         <span class="plan">ClipFactory Pro</span>
         <span class="price">$7.99 <small>/ month</small></span>
         <ul>
-          <li>Or $79.99 / year — save 17%</li>
+          <li>Or $79.99 / year, save 17%</li>
           <li>Unlimited clipping, any length</li>
           <li>Every feature and all future updates</li>
           <li>Cancel anytime in App Store settings</li>
@@ -367,7 +358,7 @@
   <div class="wrap">
     <p class="foot-links">
       <a href="/privacy">Privacy Policy</a>
-      <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Terms of Use (EULA)</a>
+      <a href="/terms">Terms of Use</a>
     </p>
     <p class="privacy">Everything runs on your device. Videos never leave your phone, there are no accounts, and there is no network activity. It is the same privacy promise printed inside the app.</p>
     <p class="legal">© 2026 Nostradamus Solutions · ClipFactory for iOS</p>

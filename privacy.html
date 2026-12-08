@@ -8,13 +8,12 @@
 <style>
   :root {
     --ground: #ffffff;
-    --panel: #faf8f1;
-    --line: #e7e0cf;
-    --ink: #201b12;
-    --muted: #6f6650;
-    --brand: #ffa100;
-    --brand-ink: #1a1400;
-    --stripe-dark: #241f16;
+    --panel: #f2f2f7;
+    --line: #e5e5ea;
+    --ink: #000000;
+    --muted: #8a8a8e;
+    --brand: #ffa000;
+    --brand-ink: #ffffff;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
@@ -25,20 +24,16 @@
   }
   .display {
     font-family: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, sans-serif;
-    font-weight: 800; line-height: 1.1; text-wrap: balance;
-  }
-  .hazard {
-    height: 10px;
-    background: repeating-linear-gradient(-45deg, var(--brand) 0 14px, var(--stripe-dark) 14px 28px);
+    font-weight: 700; line-height: 1.1; text-wrap: balance;
   }
   .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
 
   header .wrap { display: flex; align-items: center; gap: 12px; padding: 18px 24px; }
-  .wordmark { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .wordmark { display: flex; align-items: center; gap: 10px; text-decoration: none; border-bottom: none; padding-bottom: 0; }
   .wordmark svg { width: 40px; height: 40px; color: var(--brand); }
   .wordmark .name {
     font-family: ui-rounded, "SF Pro Rounded", -apple-system, sans-serif;
-    font-weight: 800; font-size: 22px; color: var(--brand);
+    font-weight: 700; font-size: 22px; color: var(--brand);
   }
   .wordmark .tag {
     font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
@@ -58,7 +53,7 @@
 
   .callout {
     margin: 26px 0 8px; padding: 20px 22px; border-radius: 14px;
-    background: var(--panel); border: 1.5px solid var(--line);
+    background: var(--panel);
   }
   .callout p { margin: 0; font-size: 15.5px; }
   .callout strong { color: var(--ink); }
@@ -72,15 +67,22 @@
   a { color: var(--ink); text-decoration: none; border-bottom: 1.5px solid var(--brand); padding-bottom: 1px; }
   a:hover { color: var(--brand); }
 
-  footer { margin-top: 40px; border-top: 1.5px solid var(--line); padding: 28px 0 46px; }
+  footer { margin-top: 40px; border-top: 1px solid var(--line); padding: 28px 0 46px; }
   footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; align-items: baseline; }
   footer .legal { font-size: 12.5px; color: var(--muted); }
-  footer .links { margin-left: auto; font-size: 13px; }
+  footer .links { margin-left: auto; font-size: 13px; display: flex; gap: 18px; }
+
+  .smoke circle { animation: puff 2.4s ease-in-out infinite; }
+  .smoke circle:nth-child(1) { animation-delay:  0s;    }
+  .smoke circle:nth-child(2) { animation-delay: -1.92s; }
+  .smoke circle:nth-child(3) { animation-delay: -1.44s; }
+  .smoke circle:nth-child(4) { animation-delay: -0.96s; }
+  .smoke circle:nth-child(5) { animation-delay: -0.48s; }
+  @keyframes puff { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .smoke circle { animation: none; opacity: 1; } }
 </style>
 </head>
 <body>
-
-<div class="hazard" aria-hidden="true"></div>
 
 <header>
   <div class="wrap" style="max-width:1080px;">
@@ -88,7 +90,13 @@
       <svg viewBox="0 0 100 100" role="img" aria-label="ClipFactory logo">
         <path fill="currentColor" fill-rule="evenodd" d="M26 78 L26 52.5 L38.3 61.5 L38.3 52.5 L50.6 61.5 L50.6 52.5 L63 61.5 L65.15 61.5 L66.5 37.5 L71.5 37.5 L73.5 78 Z
           M28.9 64.5 h6.6 v5.2 h-6.6 Z M41.2 64.5 h6.6 v5.2 h-6.6 Z M53.5 64.5 h6.6 v5.2 h-6.6 Z"/>
-        <path fill="currentColor" d="M67.2 24.8 a6.4 6.4 0 1 0 0.01 0 M57.8 28.7 a4.8 4.8 0 1 0 0.01 0"/>
+        <g class="smoke" fill="currentColor">
+          <circle cx="67.2" cy="31.2" r="6.4"/>
+          <circle cx="57.8" cy="33.5" r="4.8"/>
+          <circle cx="50" cy="32.2" r="5.2"/>
+          <circle cx="43.7" cy="35.2" r="4"/>
+          <circle cx="39.6" cy="37" r="2.8"/>
+        </g>
       </svg>
       <div>
         <span class="name">ClipFactory</span>
@@ -126,7 +134,7 @@
     <p>If you turn on captions, ClipFactory transcribes your video's audio using Apple's on-device Speech framework to generate subtitles. The app requires on-device recognition: if your iPhone cannot transcribe locally, ClipFactory produces no captions rather than sending your audio anywhere. It also analyses the audio locally with Apple's Sound Analysis framework to find moments the audience reacts to, such as laughter or applause, so it can pick better clips.</p>
 
     <h2>Microphone and spoken instructions</h2>
-    <p>ClipFactory lets you record spoken instructions for the AI when you submit a video &mdash; for example, who appears in it or which moments you want clipped. This is optional. The microphone is only active between the moment you start a recording and the moment you stop it, and a recording ends automatically after 90 seconds. ClipFactory never listens in the background.</p>
+    <p>ClipFactory lets you record spoken instructions for the AI when you submit a video, for example who appears in it or which moments you want clipped. This is optional. The microphone is only active between the moment you start a recording and the moment you stop it, and a recording ends automatically after 90 seconds. ClipFactory never listens in the background.</p>
     <p>The recording is transcribed on your device using Apple's on-device Speech framework, and <strong>the audio file is deleted immediately afterwards</strong>. The audio is never uploaded and never kept. Only the resulting text is stored, on your device, as part of that project's notes. You can edit or delete that text in the app at any time.</p>
 
     <h2>On-device AI</h2>
@@ -158,7 +166,7 @@
 <footer>
   <div class="wrap" style="max-width:1080px;">
     <span class="legal">© 2026 Nostradamus Solutions · ClipFactory for iOS</span>
-    <span class="links"><a href="https://clipfactory.app/">Home</a></span>
+    <span class="links"><a href="https://clipfactory.app/">Home</a><a href="/terms">Terms of Use</a></span>
   </div>
 </footer>
 
